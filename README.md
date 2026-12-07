@@ -1,4 +1,4 @@
-# Excel Formula Lab
+# FormulaVerse by Amit Sankhyan
 
 Everything (page, styles, 230 exercises, live sheet) is inside index.html.
 There are no other files to upload, so nothing can fail to load.
