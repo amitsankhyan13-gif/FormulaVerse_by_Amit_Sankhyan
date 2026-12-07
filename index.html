@@ -815,7 +815,13 @@ E(7,"Text cleaning","Remove hidden characters, extra spaces and replace '-' with
     if (act === "ans") { const a = tr.querySelector(".ans"); a.classList.toggle("hidden"); btn.textContent = (a.classList.contains("hidden") ? "Show" : "Hide") + " answer"; }
     if (act === "copy") { if (navigator.clipboard) navigator.clipboard.writeText(ex.formula).catch(() => {}); btn.textContent = "Copied ✓"; setTimeout(() => btn.textContent = "Copy", 1200); }
   });
-  $("#search").addEventListener("input", (e) => { query = e.target.value; renderList(); updateNav(); });
+  $("#search").addEventListener("input", (e) => {
+    query = e.target.value;
+    renderList();
+    const matches = getList();
+    if (query.trim() && matches.length) loadExercise(matches[0].id);   // show the first match in the practice area
+    else updateNav();
+  });
   $("#showAll").addEventListener("change", (e) => { showAll = e.target.checked; renderList(); });
   $("#reset").addEventListener("click", () => { if (confirm("Clear all your progress?")) { done = {}; save(); renderStats(); renderTabs(); renderList(); updateNav(); } });
 
