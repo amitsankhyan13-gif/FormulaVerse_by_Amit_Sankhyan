@@ -1,4 +1,4 @@
-# Excel Formula Lab
+# Excel By Amit Sankhyan
 
 Files (keep exactly this structure):
 - index.html
