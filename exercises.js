@@ -1,4 +1,4 @@
-/* Excel Formula Lab – exercises data
+/* Tablixio – exercises data
    Columns of the practice sheet:
    A Name | B Emp ID | C Department | D Location | E Sales | F Target | G Join Date | H Score | I Status */
 
