@@ -95,7 +95,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:22px}
 #pAnswer .live{margin:6px 0 0}
 .qt tr.current td{box-shadow:inset 3px 0 0 var(--magenta)}
 
-/* excel-like sheet */
+/* TABLIXIO-like sheet */
 .fbarrow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;background:#fff;padding:5px 8px}
 .namebox{min-width:54px;text-align:center;border:1px solid var(--line);border-radius:5px;padding:3px 8px;font-weight:600;background:var(--magenta-light);color:var(--magenta-dark)}
 .fbarrow .fx{padding:0 2px}
