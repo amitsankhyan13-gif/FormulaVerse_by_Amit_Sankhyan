@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FormulaVerse by Amit Sankhyan</title>
+<title>TABLIXIO by Amit Sankhyan</title>
 <style>
 :root{--magenta:#c2185b;--magenta-dark:#8e0e45;--magenta-light:#fce4ef;--magenta-mid:#f06aa6;--ink:#241420;--muted:#6f5a68;--bg:#fff7fb;--card:#fff;--line:#f0cfe0;--ok:#1b7f4b;--code:#2b0f20}
 *{box-sizing:border-box}
@@ -102,7 +102,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:22px}
 #pAnswer .live{margin:6px 0 0}
 .qt tr.current td{box-shadow:inset 3px 0 0 var(--magenta)}
 
-/* excel-like sheet */
+/* tablixio-like sheet */
 .fbarrow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;background:#fff;padding:5px 8px}
 .namebox{min-width:54px;text-align:center;border:1px solid var(--line);border-radius:5px;padding:3px 8px;font-weight:600;background:var(--magenta-light);color:var(--magenta-dark)}
 .fbarrow .fx{padding:0 2px}
@@ -118,13 +118,40 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:22px}
 .pout.good{background:#e3f7ec;color:#0f5c36}
 .wrap>section,.wrap>aside{min-width:0}
 .panel{min-width:0;max-width:100%}
+.panel{min-width:0;max-width:100%}
 
+/* Disclaimer */
+.disclaimer{
+  background:#fff;
+  border-top:1px solid var(--line);
+  padding:22px 20px;
+  margin-top:10px;
+}
+.disclaimer .inner{
+  max-width:1200px;
+  margin:0 auto;
+}
+.disclaimer h3{
+  color:var(--magenta-dark);
+  margin:0 0 10px;
+  font-size:1rem;
+}
+.disclaimer p{
+  color:var(--muted);
+  font-size:.84rem;
+  margin:6px 0;
+}
+.disclaimer-credit{
+  font-weight:600;
+  color:var(--magenta-dark)!important;
+  margin-top:12px!important;
+}
 </style>
 </head>
 <body>
 <header class="hero"><div class="inner">
-  <h1>FormulaVerse by Amit Sankhyan</h1>
-  <p>Practise every formula from Beginner to Epic in a live Excel sheet. Read the question, use the hint, then check your formula.</p>
+  <h1>TABLIXIO by Amit Sankhyan</h1>
+  <p>Practise every formula from Beginner to Epic in a live sheet. Read the question, use the hint, then check your formula.</p>
   <div class="stats">
     <div class="stat"><b id="statDone">0</b> / <span id="statTotal">0</span> done</div>
     <div class="stat"><b id="statPct">0%</b> complete</div>
@@ -176,11 +203,45 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:22px}
     <div id="list"></div>
   </section>
 </main>
-<footer>FormulaVerse by Amit Sankhyan · progress is saved in your browser only</footer>
-
+<footer>TABLIXIO by Amit Sankhyan · progress is saved in your browser only</footer>
+```html
+<section class="disclaimer">
+  <div class="inner">
+    <h3>Disclaimer & Important Information</h3>
+    <p>
+      TABLIXIO is an independent educational platform created to help users
+      learn and practise formulas and sheet skills.
+    </p>
+    <p>
+      This platform is intended for educational and practice purposes only.
+      Formula results may vary depending on your Pc, sheet
+      settings, regional settings and available functions.
+    </p>
+    <p>
+      TABLIXIO is not affiliated with, endorsed by, or officially associated
+      with Microsoft Corporation. Microsoft Excel is a trademark of Microsoft
+      Corporation.
+    </p>
+    <p>
+      While reasonable efforts are made to provide accurate examples and
+      explanations, no guarantee is given that every formula or example will
+      work in every sheet environment. Users should verify important
+      calculations before using them for professional or business decisions.
+    </p>
+    <p>
+      Your practice progress is stored locally in your browser. Clearing
+      browser data or changing devices may result in loss of saved progress.
+    </p>
+    <p class="disclaimer-credit">
+      Created by Amit Sankhyan | TABLIXIO
+    </p>
+  </div>
+</section>
+```
+  
 <script src="https://cdn.jsdelivr.net/npm/hyperformula@2.7.1/dist/hyperformula.full.min.js"></script>
 <script>
-/* FormulaVerse by Amit Sankhyan – exercises data
+/* TABLIXIO by Amit Sankhyan – exercises data
    Columns of the practice sheet:
    A Name | B Emp ID | C Department | D Location | E Sales | F Target | G Join Date | H Score | I Status */
 
@@ -460,7 +521,7 @@ E(7,"Text cleaning","Remove hidden characters, extra spaces and replace '-' with
 </script>
 <script>
 (function () {
-  const KEY = "excelFormulaLab.done.v2";
+  const KEY = "tablixio.done.v2";
   let done = {};
   try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { done = {}; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
@@ -494,7 +555,7 @@ E(7,"Text cleaning","Remove hidden characters, extra spaces and replace '-' with
     "VALUE": { A2: "1250 " },
     "SUBSTITUTE": { A2: "Old Stock" },
     "REPLACE": { A2: "OldStock" },
-    "EXACT": { A2: "Excel", B2: "excel" },
+    "EXACT": { A2: "Tablixio", B2: "tablixio" },
     "TEXTSPLIT": { A2: "Delhi,Mumbai,Chennai" },
     "REGEXTEST": { A2: "Room 42" },
     "Blank name check": { A2: "   " },
@@ -556,7 +617,7 @@ E(7,"Text cleaning","Remove hidden characters, extra spaces and replace '-' with
     } catch (e) { return { ok: false, err: "#ERROR" }; }
   }
 
-  /* ---------- Excel-like sheet ---------- */
+  /* ---------- tablixio-like sheet ---------- */
   const bar = $("#pInput"), nameBox = $("#nameBox"), gridEl = $("#grid");
   let sel = { r: ANS.r, c: ANS.c }, hl = new Set(), lastFormulaCell = null;
   let pt = null, dragging = false, anchor = null, lastIns = null;
