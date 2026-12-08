@@ -142,8 +142,7 @@ E(2,"SUMPRODUCT","Multiply Sales and Target row-by-row and add the results.","Gi
 E(2,"STDEV.S","Find the sample standard deviation of the scores.","Use the sample version (the one ending in .S).","=STDEV.S(H2:H100)","STDEV.S is for a sample; STDEV.P for a population."),
 E(2,"PERCENTILE.INC","Find the 90th percentile score.","Give the range and 0.9.","=PERCENTILE.INC(H2:H100,0.9)","PERCENTILE.INC(array, k)."),
 E(2,"QUARTILE.INC","Find the third quartile of the scores.","Give the range and quartile number 3.","=QUARTILE.INC(H2:H100,3)","QUARTILE.INC(array, quart)."),
-E(2,"COUNTUNIQUE (combo)","Count the unique departments.","Excel has no COUNTUNIQUE. Combine COUNTA with the function that returns unique values.","=COUNTA(UNIQUE(C2:C100))","UNIQUE returns the list; COUNTA counts it."),
-
+E(2,"COUNTUNIQUE (combo)","Count the unique departments.","Use COUNTA with UNIQUE to count distinct departments.","=COUNTA(UNIQUE(C2:C100))","UNIQUE returns distinct values; COUNTA counts them."),
 /* ---------------- LEVEL 3 ---------------- */
 E(3,"FILTER","List all records where Status is Pass.","Give the full data range, then the condition range equal to \"Pass\".","=FILTER(A2:I100,I2:I100=\"Pass\")","FILTER(array, include, [if_empty])."),
 E(3,"SORT","Sort A2:I100 by the 5th column, largest first.","Give the range, the column index, and -1 for descending.","=SORT(A2:I100,5,-1)","SORT(array, sort_index, order)."),
