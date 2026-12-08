@@ -1,5 +1,5 @@
 (function () {
-  const KEY = "excelFormulaLab.done.v2";
+  const KEY = "tablixio.done.v2";
   let done = {};
   try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { done = {}; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
@@ -33,7 +33,7 @@
     "VALUE": { A2: "1250 " },
     "SUBSTITUTE": { A2: "Old Stock" },
     "REPLACE": { A2: "OldStock" },
-    "EXACT": { A2: "Excel", B2: "excel" },
+    "EXACT": { A2: "Tablixio", B2: "tablixio" },
     "TEXTSPLIT": { A2: "Delhi,Mumbai,Chennai" },
     "REGEXTEST": { A2: "Room 42" },
     "Blank name check": { A2: "   " },
@@ -95,7 +95,7 @@
     } catch (e) { return { ok: false, err: "#ERROR" }; }
   }
 
-  /* ---------- Excel-like sheet ---------- */
+  /* ---------- TABLIXIO-like sheet ---------- */
   const bar = $("#pInput"), nameBox = $("#nameBox"), gridEl = $("#grid");
   let sel = { r: ANS.r, c: ANS.c }, hl = new Set(), lastFormulaCell = null;
   let pt = null, dragging = false, anchor = null, lastIns = null;
